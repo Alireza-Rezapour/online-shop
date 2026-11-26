@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ImageOff } from "lucide-react";
+import { getPublicUrl } from "@/services/storage/storage.public-url";
 
 export type GalleryImage = { url: string; alt: string };
 
@@ -93,7 +94,7 @@ export default function ProductGallery({
               }`}
             >
               <img
-                src={img.url}
+                src={getPublicUrl(img.url)!}
                 alt=""
                 className="h-full w-full object-cover"
                 draggable={false}
@@ -120,7 +121,7 @@ export default function ProductGallery({
         {images.map((img, i) => (
           <img
             key={img.url}
-            src={img.url}
+            src={getPublicUrl(img.url)!}
             alt={img.alt || `${productName} — تصویر ${faNum(i + 1)}`}
             loading={i === 0 ? "eager" : "lazy"}
             draggable={false}

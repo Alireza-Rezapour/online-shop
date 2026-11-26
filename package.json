@@ -7,6 +7,7 @@
     "build": "prisma generate && next build",
     "images:list": "tsx scripts/upload-images.ts --list",
     "images:upload": "tsx scripts/upload-images.ts",
+    "demo:user": "tsx scripts/create-demo-user.ts",
     "start": "next start"
   },
   "dependencies": {

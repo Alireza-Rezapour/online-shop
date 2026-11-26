@@ -24,6 +24,7 @@ import {
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
+import { DemoBanner } from "./DemoBanner";
 
 // This sidebar renders alongside the wizard so the page reads correctly
 // inside the larger dashboard, but it only wires up the Products entry —
@@ -85,7 +86,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </nav>
       </aside>
 
-      <div className="flex min-h-screen flex-1 flex-col">{children}</div>
+      <div className="flex min-h-screen flex-1 flex-col">
+        <DemoBanner />
+        {children}
+      </div>
     </div>
   );
 }

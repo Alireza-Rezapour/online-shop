@@ -67,8 +67,6 @@ export function SignUpForm() {
     const { error } = await authClient.signUp.email({
       email: values.email,
       password: values.password,
-      // `name` is the combination; the server also stores firstName / lastName
-      // in their own columns
       name: `${values.firstName} ${values.lastName}`.trim(),
       firstName: values.firstName,
       lastName: values.lastName,
@@ -84,7 +82,6 @@ export function SignUpForm() {
       return;
     }
 
-    // better-auth signs the user in automatically after sign up
     router.push("/");
     router.refresh();
   };

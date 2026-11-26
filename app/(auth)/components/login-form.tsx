@@ -14,9 +14,12 @@ import { loginSchema, type LoginValues } from "@/lib/validations/auth";
 import { Field, FormError, inputClass, submitButtonClass } from "./field";
 import { PasswordInput } from "./password-input";
 
+import { DEMO_EMAIL, DEMO_PASSWORD } from "@/lib/demo";
+
 export function LoginForm() {
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
+  const [demoLoading, setDemoLoading] = useState(false);
 
   const {
     register,
@@ -49,7 +52,25 @@ export function LoginForm() {
     router.refresh();
   };
 
-  // A wrong email/password pair marks both inputs red
+  const handleDemoLogin = async () => {
+    setServerError(null);
+    setDemoLoading(true);
+
+    const { error } = await authClient.signIn.email({
+      email: DEMO_EMAIL,
+      password: DEMO_PASSWORD,
+    });
+
+    if (error) {
+      setServerError("ورود به حساب نمایشی انجام نشد. دوباره تلاش کنید");
+      setDemoLoading(false);
+      return;
+    }
+
+    router.push("/admin/dashboard");
+    router.refresh();
+  };
+
   const emailInvalid = !!errors.email || !!serverError;
   const passwordInvalid = !!errors.password || !!serverError;
 
@@ -92,6 +113,21 @@ export function LoginForm() {
         {isSubmitting && <Loader2 className="size-4 animate-spin" />}
         ورود
       </Button>
+      <div className="space-y-2 border-t pt-5 text-center">
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full"
+          disabled={isSubmitting || demoLoading}
+          onClick={handleDemoLogin}
+        >
+          {demoLoading && <Loader2 className="size-4 animate-spin" />}
+          ورود به پنل ادمین (نسخه نمایشی)
+        </Button>
+        <p dir="ltr" className="text-xs text-muted-foreground">
+          {DEMO_EMAIL} / {DEMO_PASSWORD}
+        </p>
+      </div>
     </form>
   );
 }

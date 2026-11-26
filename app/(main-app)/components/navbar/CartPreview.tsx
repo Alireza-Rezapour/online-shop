@@ -6,6 +6,8 @@ import { useSelector } from "react-redux";
 
 import { formatPrice } from "@/lib/utils";
 import { selectCartItems, selectCartTotals } from "@/redux/slices/cartSlice";
+import Image from "next/image";
+import { getPublicUrl } from "@/services/storage/storage.public-url";
 
 const MAX_ROWS = 5;
 
@@ -71,12 +73,12 @@ export default function CartPreview() {
                   return (
                     <li key={item.variantId}>
                       <Link
-                        className="flex items-center gap-3 py-3 transition-opacity hover:opacity-80"
-                        href={`/product/${item.slug}`}
+                        className="relative flex items-center gap-3 py-3 transition-opacity hover:opacity-80"
+                        href={`/products/${item.slug}`}
                       >
                         {item.image ? (
                           <img
-                            src={item.image}
+                            src={getPublicUrl(item.image)!}
                             alt=""
                             loading="lazy"
                             className="h-16 w-12 shrink-0 rounded-lg bg-muted object-cover"
